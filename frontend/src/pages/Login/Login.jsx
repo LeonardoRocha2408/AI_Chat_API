@@ -13,7 +13,7 @@ function Login() {
 
         try {
             const response = await fetch("https://localhost:7076/user/account_login", {
-                method: "POST",
+                method: "POST",,
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -26,7 +26,6 @@ function Login() {
             if (response.ok) {
                 const data = await response.json();
                 console.log(data);
-                localStorage.setItem("token", data.token);
                 window.location.href = "/chat"
             }
             else if (response.status >= 400 && response.status < 500) {
