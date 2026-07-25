@@ -96,7 +96,7 @@ function ChangePassword() {
 
                     {passwordError && (<span className="error">{passwordError}</span>)}
 
-                    <button type="submit" onClick={handlerRegister}>Reset password</button>
+                    <button id="button-register" type="submit" onClick={handlerRegister}>Reset password</button>
 
                     <span><Link to="/register">Don't have a account yet? Sign up</Link></span>
                 </form>

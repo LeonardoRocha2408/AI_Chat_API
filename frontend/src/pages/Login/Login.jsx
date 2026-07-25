@@ -22,15 +22,18 @@ function Login() {
                     Password: password
                 })
             })
+
             if (response.ok) {
+                const data = await response.json();
+                console.log(data);
+                localStorage.setItem("token", data.token);
                 window.location.href = "/chat"
             }
             else if (response.status >= 400 && response.status < 500) {
                 setPasswordError("Incorrect data");
                 return;
             }
-            const data = await response.json();
-            localStorage.setItem("token", data.token);
+            
         }
         catch (error) {
             alert(error);
@@ -65,7 +68,7 @@ function Login() {
                         onChange={(e) =>  setPassword(e.target.value)}></input>
                   </div>
                   {passwordError && (<span className="error">{passwordError}</span>)}
-                <button type="submit">Enter</button>
+                <button id="button-login" type="submit">Enter</button>
 
                 <span><Link to="/change_password">Forgot your password?</Link></span>
                 <span><Link to="/register">Don't have an account yet? Sign up</Link></span>

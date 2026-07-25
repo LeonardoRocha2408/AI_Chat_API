@@ -1,0 +1,49 @@
+.chat {
+    position: relative;
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+
+    height: 100vh;
+    width: 100%;
+    background: black;
+
+    color: white;
+}
+h1 {
+    color: white;
+}
+.organizes-input {
+    display: flex;
+    gap: 10px;
+    align-items:center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+
+    border-radius: 30px;
+    width: 90%;
+    height: 7%;
+    padding: 5px;
+    background: #1b2235;
+}
+
+#chat-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+}
+
+.button-sendMessage {
+    height: 30px;
+    width: 30px;
+    margin-right: 5px;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: background-color;
+}
+.button-sendMessage:hover {
+    background-color: #0056b3;
+}

@@ -4,12 +4,13 @@ A project full-stack built with C#, JavaScript, CSS and HTML. Its objective is t
 ## Features
 - Account registration
 - Account login
-- Change password
+- Password change
 - Delete account
 - Password hashing
 - JWT authentication
 - Gemini API integration
 - React frontend
+- AI conversation with Gemini
 
 ## Technologies 
 - C# 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ChatHistory from '../.././components/ChatHistory'
+import "./Chat.css"
 
 function Chat() {
     const [message, setMessage] = useState("");
@@ -9,29 +10,45 @@ function Chat() {
     const handleChange = (e) => { setMessage(e.target.value) };
 
     async function sendMessage() {
-        setMessages([...messages, {
-            id: crypto.randomUUID(),
-            role: "user",
-            content: message
-        }]);
+        setMessages(prev => [
+            ...prev,
+            {
+                id: crypto.randomUUID(),
+                role: "user",
+                content: message
+            }
+        ]);
         setMessage("");
 
+        const token = localStorage.getItem("token");
         try {
             const response = await fetch("https://localhost:7076/chat", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify({
                     content: message
                 })
             }
             );
-            const data = await response.json();
+            if (!response.ok) {
+                console.log(response)
+                throw new Error(`HTTP ${response.status}`);
+            }
 
-            setMessages([...messages, {
-                id: crypto.randomUUID(),
-                role: "assistant",
-                content: data.content
-            }])
+            const data = await response.json();
+            console.log(data)
+
+            setMessages(prev => [
+                ...prev,
+                {
+                    id: crypto.randomUUID(),
+                    role: "assistant",
+                    content: data.content
+                }
+            ]);
         }
         catch (error) {
             console.log(error);
@@ -41,18 +58,27 @@ function Chat() {
 
     return (
         <>
-            <h1>My Chatbot</h1>
+            <div className="chat">
+                <h1>My Chatbot</h1>
 
-            <ChatHistory
+                <ChatHistory
                 messages={messages} />
 
-            <input
-                type="text"
-                placeholder="Ask something"
-                value={message}
-                onChange={handleChange}></input>
+                <div className="organizes-input">
+                    <label htmlFor="chat-input"></label>
+                    <input 
+                        id ="chat-input"
+                        type="text"
+                        placeholder="Ask something"
+                        value={message}
+                        onChange={handleChange}></input>
 
-            <button onClick={sendMessage}>Enviar</button>
+                    <button
+                        className="button-sendMessage"
+                        onClick={sendMessage}>↑</button>
+                </div>
+                
+        </div>
        </>
   );
 }

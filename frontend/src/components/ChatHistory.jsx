@@ -5,7 +5,8 @@ function ChatHistory({ messages }) {
         <>
             {messages.map((m) => (
                 <Message
-                    key={m.id} messages={m} />
+                    key={m.id}
+                    message={m} />
             ))}
         </>
     );

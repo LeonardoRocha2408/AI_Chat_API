@@ -38,7 +38,10 @@ namespace ChatBot.Endpoints
 
                     case LoginResult.LoginAccountSuccessfully:
                         string token = authService.GenerateToken(login.User!);
-                        return Results.Ok(token);
+                        return Results.Ok(new
+                        {
+                            token
+                        });
 
                     default:
                         return Results.BadRequest("Unknown error");

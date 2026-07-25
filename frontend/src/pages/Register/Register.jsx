@@ -36,7 +36,7 @@ function Register() {
             return;
         }
         try {
-            const response = await fetch("https://localhost:7076/user/account_login", {
+            const response = await fetch("https://localhost:7076/users/create_account", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -47,7 +47,7 @@ function Register() {
                 })
             })
             if (response.ok) {
-                window.location.href = "/chat"
+               
                 return response.json();
             }
         }
@@ -97,7 +97,7 @@ function Register() {
 
                     {passwordError && (<span className="error">{passwordError}</span>)}
 
-                    <button type="submit" onClick={handlerRegister}>Create</button>
+                    <button id="button-register" type="submit" onClick={handlerRegister}>Create</button>
 
                     <span><Link to="/change_password">Forgot your password?</Link></span>
                     <span><Link to="/login">Do you already have account? Sign in</Link></span>
