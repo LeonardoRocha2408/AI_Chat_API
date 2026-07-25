@@ -25,7 +25,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
-
+    };
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context => {
+            context.Token = context.Request.Cookies["accessToken"];
+            return Task.CompletedTask; 
+        }
     };
 });
 
@@ -68,7 +74,8 @@ builder.Services.AddCors(options => {
     {
         policy.WithOrigins("http://localhost:52805")
         .AllowAnyHeader()
-        .AllowAnyMethod();
+        .AllowAnyMethod()
+        .AllowCredentials();
     });
 });
 var app = builder.Build();

@@ -20,14 +20,13 @@ function Chat() {
         ]);
         setMessage("");
 
-        const token = localStorage.getItem("token");
         try {
             const response = await fetch("https://localhost:7076/chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
                 },
+                credentials: "include",
                 body: JSON.stringify({
                     content: message
                 })

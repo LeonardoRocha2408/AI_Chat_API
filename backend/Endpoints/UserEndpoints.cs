@@ -24,7 +24,7 @@ namespace ChatBot.Endpoints
                 };
             });
 
-            app.MapPost("/user/account_login", async ([FromBody] LoginAccountRequest request, UserServices user, AuthService authService) =>
+            app.MapPost("/user/account_login", async ([FromBody] LoginAccountRequest request, UserServices user, AuthService authService, HttpContext context) =>
             {
                 var login = await user.LoginAccount(request);
 
@@ -38,10 +38,19 @@ namespace ChatBot.Endpoints
 
                     case LoginResult.LoginAccountSuccessfully:
                         string token = authService.GenerateToken(login.User!);
-                        return Results.Ok(new
-                        {
-                            token
-                        });
+
+                        context.Response.Cookies.Append(
+                            "accessToken",
+                            token,
+                            new CookieOptions
+                            {
+                                HttpOnly = true,
+                                Secure = true,
+                                SameSite = SameSiteMode.None,
+                                Expires = DateTime.UtcNow.AddDays(7)
+                            });
+
+                        return Results.Ok("Login has successfully");
 
                     default:
                         return Results.BadRequest("Unknown error");
