@@ -13,10 +13,11 @@ function Login() {
 
         try {
             const response = await fetch("https://localhost:7076/user/account_login", {
-                method: "POST",,
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify({
                     Username: username,
                     Password: password

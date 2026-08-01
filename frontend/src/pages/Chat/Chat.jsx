@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import ChatHistory from '../.././components/ChatHistory'
+import ChatHistory from '../.././components/ChatHistory/ChatHistory'
 import "./Chat.css"
 
 function Chat() {
@@ -10,11 +10,12 @@ function Chat() {
     const handleChange = (e) => { setMessage(e.target.value) };
 
     async function sendMessage() {
+
         setMessages(prev => [
             ...prev,
             {
                 id: crypto.randomUUID(),
-                role: "user",
+                role: "message-user",
                 content: message
             }
         ]);
@@ -44,7 +45,7 @@ function Chat() {
                 ...prev,
                 {
                     id: crypto.randomUUID(),
-                    role: "assistant",
+                    role: "message-assistant",
                     content: data.content
                 }
             ]);
@@ -61,7 +62,7 @@ function Chat() {
                 <h1>My Chatbot</h1>
 
                 <ChatHistory
-                messages={messages} />
+                        messages={messages} />
 
                 <div className="organizes-input">
                     <label htmlFor="chat-input"></label>
@@ -77,7 +78,7 @@ function Chat() {
                         onClick={sendMessage}>↑</button>
                 </div>
                 
-        </div>
+            </div>
        </>
   );
 }

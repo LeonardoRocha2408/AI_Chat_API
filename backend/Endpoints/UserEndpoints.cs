@@ -22,7 +22,8 @@ namespace ChatBot.Endpoints
                     CreateAccountResult.AccountCreatedSuccessfully => Results.Created(),
                     _ => Results.BadRequest("Unknown error")
                 };
-            });
+            })
+                .RequireRateLimiting("RateLimiterPolicy");
 
             app.MapPost("/user/account_login", async ([FromBody] LoginAccountRequest request, UserServices user, AuthService authService, HttpContext context) =>
             {
@@ -37,6 +38,7 @@ namespace ChatBot.Endpoints
                         return Results.Unauthorized();
 
                     case LoginResult.LoginAccountSuccessfully:
+                        
                         string token = authService.GenerateToken(login.User!);
 
                         context.Response.Cookies.Append(
@@ -55,7 +57,8 @@ namespace ChatBot.Endpoints
                     default:
                         return Results.BadRequest("Unknown error");
                 }
-            });
+            })
+                .RequireRateLimiting("RateLimiterPolicy");
 
             app.MapGet("/me", async (ClaimsPrincipal principal, UserServices user) =>
             {
@@ -89,7 +92,8 @@ namespace ChatBot.Endpoints
 
                     _ => Results.BadRequest("Unknown error")
                 };
-            });
+            })
+                .RequireRateLimiting("RateLimiterPolicy");
 
             app.MapDelete("/user/delete_account", async ([FromBody] DeleteAccountRequest request, UserServices user) =>
             {
@@ -105,7 +109,8 @@ namespace ChatBot.Endpoints
 
                     _ => Results.BadRequest("Unknown error")
                 };
-            });
+            })
+                .RequireRateLimiting("RateLimiterPolicy");
         }
     }
 }

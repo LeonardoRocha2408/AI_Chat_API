@@ -1,5 +1,7 @@
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using ChatBot.Methods;
 using ChatBot.Entities;
@@ -30,9 +32,24 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     {
         OnMessageReceived = context => {
             context.Token = context.Request.Cookies["accessToken"];
-            return Task.CompletedTask; 
+            return Task.CompletedTask;
         }
     };
+});
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("RateLimiterPolicy", httpContext => 
+    RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "annonymous",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 4,
+            Window = TimeSpan.FromSeconds(10),
+            QueueLimit = 0
+        })
+    );
 });
 
 string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -42,14 +59,14 @@ builder.Services.AddDbContext<DbEntity>(options => options.UseMySql(
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserServices>();
-builder.Services.AddScoped<GeminiService>();
+
 
 // Add services to the container.
 builder.Services.AddHttpClient();
+builder.Services.AddHttpClient<GeminiService>();
 
 builder.Services.AddControllers();
 
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(options =>
@@ -72,7 +89,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddCors(options => {
     options.AddPolicy("React", policy =>
     {
-        policy.WithOrigins("http://localhost:52805")
+        policy.WithOrigins("http://localhost:5173")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials();

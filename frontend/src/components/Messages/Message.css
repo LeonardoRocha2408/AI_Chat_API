@@ -1,0 +1,17 @@
+.message-user {
+    background-color: #3c3c3c;
+    align-self:flex-end;
+    border-radius: 20px;
+    padding: 8px 10px 8px 10px;
+    min-width: 0;
+    max-width: 70%;
+    overflow-wrap: break-word;
+}
+
+.message-assistant {
+    align-self: first baseline;
+    padding: 8px 10px 8px 10px;
+    min-width: 0;
+    max-width: 70%;
+    overflow-wrap: break-word;
+}

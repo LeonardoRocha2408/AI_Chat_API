@@ -1,29 +1,33 @@
 .chat {
     position: relative;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     align-items: center;
-
+    overflow-wrap: break-word;
     height: 100vh;
     width: 100%;
     background: black;
-
     color: white;
+    overflow-y: auto;
+    overflow-anchor: auto;
+    scrollbar-width: thin;
+    scrollbar-color:  #333333 black
 }
 h1 {
+    align-self:baseline;
+    font-size: 20px;
     color: white;
+    margin: 5px 10px 5px 20px;
 }
 .organizes-input {
     display: flex;
     gap: 10px;
-    align-items:center;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 30px;
+    align-items: center;
+    position: fixed;
+    bottom: 10px;
 
     border-radius: 30px;
-    width: 90%;
+    width: 70%;
     height: 7%;
     padding: 5px;
     background: #1b2235;

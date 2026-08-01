@@ -5,7 +5,7 @@
         public static void MapEndpoints(this WebApplication app)
         {
             new UserEndpoints().MapEndpoints(app);
-            new ChatEndpoints().MapEndpoits(app);
+            new ChatEndpoints().MapEndpoints(app);
         }
     }
 }
